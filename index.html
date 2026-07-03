@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Твой денежный потенциал — Ирина Андрунь</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate: #2A3A5A;
+            --silver: #A8B5C8;
+            --steel: #707A8A;
+            --white: #FFFFFF;
+            --bg-cream: #FCFAF5;
+            --card-bg: #FFFFFF;
+            --border-light: #E8E8E8;
+            --text-main: #2A3A5A;
+            --text-soft: #707A8A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-cream);
+            font-family: 'IBM Plex Sans', sans-serif;
+            color: var(--text-main);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 32px 24px;
+            box-shadow: 0 16px 48px rgba(42, 58, 90, 0.06);
+            border: 1px solid var(--border-light);
+        }
+
+        h1, h2, h3, .serif { font-family: 'Libre Baskerville', serif; font-weight: 400; letter-spacing: 0.3px; }
+        .sans { font-family: 'IBM Plex Sans', sans-serif; }
+
+        .header { text-align: center; margin-bottom: 28px; }
+        .header h1 { font-size: 28px; line-height: 1.3; color: var(--slate); }
+        .header .sub { color: var(--steel); font-weight: 300; font-size: 15px; margin-top: 6px; letter-spacing: 0.8px; }
+
+        /* Блок "Кто я" без фото */
+        .about-block {
+            background: #F8F7F2; border-radius: 20px;
+            padding: 20px; margin-bottom: 32px;
+            border: 1px solid rgba(168, 181, 200, 0.2);
+            text-align: center;
+        }
+        .about-text { font-size: 13.5px; line-height: 1.6; color: var(--text-main); }
+        .about-text strong { font-weight: 600; color: var(--slate); }
+        .about-text .highlight { color: var(--steel); font-style: italic; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 6px; }
+        .form-group input {
+            width: 100%; padding: 14px 18px;
+            border: 1px solid #DCE0E6; border-radius: 16px;
+            font-size: 16px; font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--white); transition: 0.2s; color: var(--text-main);
+        }
+        .form-group input:focus { outline: none; border-color: var(--silver); box-shadow: 0 0 0 4px rgba(168, 181, 200, 0.15); }
+
+        .btn-calc {
+            width: 100%; padding: 16px; border: none; border-radius: 16px;
+            font-size: 17px; font-family: 'Libre Baskerville', serif;
+            background: var(--slate); color: var(--white);
+            cursor: pointer; transition: 0.25s; letter-spacing: 0.5px;
+        }
+        .btn-calc:hover { background: #1E2B44; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(42, 58, 90, 0.15); }
+        .btn-calc:active { transform: scale(0.97); }
+
+        #result { display: none; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-light); animation: fadeUp 0.6s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        .result-number { font-family: 'Libre Baskerville', serif; font-size: 56px; color: var(--slate); text-align: center; line-height: 1; margin-bottom: 16px; }
+        .result-block { margin-bottom: 20px; padding: 0 4px; }
+        .result-block h3 { font-size: 17px; color: var(--slate); margin-bottom: 6px; }
+        .result-block p { font-size: 14.5px; line-height: 1.6; color: #4A5A6A; }
+
+        .cta-block { display: none; margin-top: 32px; padding: 24px 20px; background: #F3F0EA; border-radius: 20px; text-align: center; border: 1px solid #DCE0E6; }
+        .cta-block h3 { font-family: 'Libre Baskerville', serif; font-size: 20px; margin-bottom: 12px; color: var(--slate); }
+        .cta-block p { font-size: 14.5px; line-height: 1.7; color: #4A5A6A; margin-bottom: 14px; }
+        .cta-block .price { font-size: 13px; color: var(--steel); margin: 16px 0 12px; }
+        .cta-block .price strong { color: var(--slate); font-size: 20px; }
+
+        .btn-cta { display: inline-block; padding: 14px 32px; border-radius: 16px; text-decoration: none; font-family: 'Libre Baskerville', serif; font-size: 16px; transition: 0.2s; margin: 6px 0; width: 100%; max-width: 280px; cursor: pointer; }
+        .btn-sample { background: var(--white); color: var(--slate); border: 1px solid var(--silver); }
+        .btn-sample:hover { background: #F5F5F5; border-color: var(--slate); }
+        .btn-pay { background: var(--steel); color: var(--white); }
+        .btn-pay:hover { background: #5A6474; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(112, 122, 138, 0.2); }
+
+        .footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--silver); border-top: 1px solid var(--border-light); padding-top: 22px; line-height: 1.8; }
+        .footer a { color: var(--slate); text-decoration: none; font-weight: 600; }
+        .footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 480px) {
+            .container { padding: 24px 16px; }
+            .header h1 { font-size: 24px; }
+            .result-number { font-size: 44px; }
+            .btn-cta { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Твой денежный потенциал</h1>
+        <div class="sub">Сколько ты реально стоишь?</div>
+    </div>
+
+    <!-- БЛОК "КТО Я" БЕЗ ФОТО -->
+    <div class="about-block">
+        <div class="about-text">
+            <strong>Ирина Андрунь</strong> — трансформационный ментор и ресурсный наставник для женщин 30+.<br>
+            Я изучаю связь цифр, психологии и денег. <span class="highlight">Не обещаю золотые горы</span> — даю точные инструменты, чтобы ты увидела свои слепые зоны и перестала отдавать деньги страхам.<br>
+            <strong>Готова узнать свой реальный потенциал?</strong>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>📅 Твоя дата рождения</label>
+        <input type="date" id="birthdate" value="1986-01-26">
+    </div>
+    <div class="form-group">
+        <label>💰 Твой доход в месяц (₽)</label>
+        <input type="number" id="income" placeholder="Например: 90 000" value="90000">
+    </div>
+    <button class="btn-calc" onclick="calculate()">Оценить мой потенциал</button>
+
+    <div id="result">
+        <div class="result-number" id="codeNumber">—</div>
+        <div class="result-block">
+            <h3>Твой финансовый код</h3>
+            <p id="codeDesc">...</p>
+        </div>
+        <div class="result-block">
+            <h3>Реальность vs Потенциал</h3>
+            <p id="potentialCompare">...</p>
+        </div>
+        <div class="result-block">
+            <h3>Твой главный денежный тормоз</h3>
+            <p id="brakeDesc">...</p>
+        </div>
+    </div>
+
+    <div class="cta-block" id="ctaBlock">
+        <h3>Хочешь получить полный разбор?</h3>
+        <p>
+            Образец консультации и подробный разбор формата ты найдёшь по ссылке ниже. 
+            Заходи, чтобы познакомиться со структурой ближе!
+        </p>
+        
+        <!-- ССЫЛКА НА ОБРАЗЕЦ КОНСУЛЬТАЦИИ -->
+        <a class="btn-cta btn-sample" href="https://t.me/specysloviya/10" target="_blank">
+            📄 Открыть образец консультации
+        </a>
+
+        <div class="price">
+            Стоимость всего — <strong>888 ₽</strong>
+        </div>
+
+        <a class="btn-cta btn-pay" href="https://payform.ru/b3bVDh4/" target="_blank">
+            Заказать PDF-разбор за 888 ₽
+        </a>
+    </div>
+
+    <!-- ФУТЕР С ПРИГЛАШЕНИЕМ НА КАНАЛ -->
+    <div class="footer">
+        Ирина Андрунь — ресурсный наставник.<br>
+        Вместо волшебных таблеток даю реальные инструменты.<br>
+        <a href="https://t.me/+H7oRGqZNIBthY2Ji" target="_blank">Присоединяйся и получай ещё больше полезной информации</a>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const birthdate = document.getElementById('birthdate').value;
+        const income = parseInt(document.getElementById('income').value) || 0;
+        if (!birthdate) { alert('Пожалуйста, выбери дату рождения'); return; }
+
+        let totalSum = 0;
+        for (let i = 0; i < birthdate.length; i++) {
+            const char = birthdate[i];
+            if (char >= '0' && char <= '9') { totalSum += parseInt(char); }
+        }
+        let lifePath = totalSum;
+        if (lifePath !== 11 && lifePath !== 22 && lifePath !== 33) {
+            while (lifePath > 9) {
+                let s = 0;
+                while (lifePath > 0) { s += lifePath % 10; lifePath = Math.floor(lifePath / 10); }
+                lifePath = s;
+            }
+        }
+
+        /* РАСШИРЕННЫЕ ОПИСАНИЯ ДЛЯ КАЖДОГО КОДА */
+        const codes = {
+            1: { 
+                title: '1 — Лидер', 
+                desc: 'Ты рождена быть первой. Деньги приходят к тебе через инициативу и способность смело начинать новое, не оглядываясь на чужое мнение. Твой путь — не ждать идеального момента, а создавать его прямо сейчас.', 
+                potentialBase: 300000, 
+                brake: 'Твой главный враг — страх, что тебя не поймут или осудят. Ты привыкла быть удобной, но лидерство требует смелости заявлять о себе громко и брать то, что тебе принадлежит по праву. Пока ты выбираешь быть тихой, деньги уходят к тем, кто говорит без колебаний.' 
+            },
+            2: { 
+                title: '2 — Дипломат', 
+                desc: 'Твой талант — в тонком чувствовании людей и построении гармоничных партнёрств. Твои деньги приходят не через одиночные рывки, а через проверенные связи, сотрудничество и умение договариваться.', 
+                potentialBase: 150000, 
+                brake: 'Ты слишком ждёшь одобрения со стороны. Ты готова вложиться в отношения, но боишься попросить отдачи. Пока ты ставишь чужие интересы выше своих, твой денежный поток остается на уровне выживания. Начни одобрять саму себя.' 
+            },
+            3: { 
+                title: '3 — Творец', 
+                desc: 'Ты создаёшь ценность через красоту, слово и творческое самовыражение. Деньги — это логичный результат твоего искусства и таланта. Скука и шаблоны — твой главный враг, они блокируют твой доход.', 
+                potentialBase: 250000, 
+                brake: 'Ты обесцениваешь свой уникальный дар, делая слишком много задаром и скидывая цену. Вселенная платит ровно столько, сколько ты ценишь себя сама. Пришло время назвать реальную цену за то, что ты создаёшь.' 
+            },
+            4: { 
+                title: '4 — Строитель', 
+                desc: 'Ты — надёжный фундамент. Деньги приходят к тебе через системность, чёткие планы и терпение. Никаких чудес — только пошаговая, кропотливая работа, которая строит твоё будущее.', 
+                potentialBase: 200000, 
+                brake: 'Ты застреваешь в рутине и боишься разрушить то, что долго строила. Но иногда, чтобы построить дом мечты, нужно снести старый сарай. Боязнь перемен забирает у тебя деньги, которые уже стоят у двери.' 
+            },
+            5: { 
+                title: '5 — Исследователь', 
+                desc: 'Твои деньги приходят через движение, путешествия, смену обстановки и постоянное обучение. Ты не выносишь ограничений: твой потенциал раскрывается именно в свободе и новизне.', 
+                potentialBase: 280000, 
+                brake: 'Ты разбрасываешься на десятки идей, но не доводишь ни одну до финала. Деньги не любят хаос: они приходят туда, где есть завершённые проекты. Собери фокус и закончи то, что ты уже начала.' 
+            },
+            6: { 
+                title: '6 — Хранительница', 
+                desc: 'Твой путь — забота, гармония и создание безопасного пространства для других. Деньги приходят через помощь людям, но только если ты не забываешь о себе. Изобилие начинается с внутренней наполненности.', 
+                potentialBase: 220000, 
+                brake: 'Ты отдаёшь свой ресурс, своё время и заботу всем, кроме себя. Ты привыкла спасать других, но не умеешь брать взамен. Позволь миру платить тебе за твою щедрость — ты этого заслуживаешь.' 
+            },
+            7: { 
+                title: '7 — Мудрец', 
+                desc: 'Твой финансовый потенциал — в глубокой аналитике, интуитивной мудрости и уникальной экспертизе. Деньги приходят, когда ты выходишь из гонки и фокусируешься на углублении своих знаний.', 
+                potentialBase: 350000, 
+                brake: 'Ты слишком много анализируешь и боишься ошибиться. Ты готова думать годами, но так и не сделать первый шаг. Знание без действия обесценивается. Твои деньги прямо сейчас зависят от одного-единственного твоего действия.' 
+            },
+            8: { 
+                title: '8 — Магнат', 
+                desc: 'Ты рождена для больших финансовых потоков и управления ими. Деньги — это твоя энергия, и ты умеешь не только приумножать их, но и влиять на жизнь других через свои проекты.', 
+                potentialBase: 500000, 
+                brake: 'Ты боишься своей собственной силы. Ты выбираешь малое, боясь выделиться или показаться жадной. Но твой потенциал — это не жадность, а ответственность за большие деньги. Миру нужна твоя щедрая сила.' 
+            },
+            9: { 
+                title: '9 — Мудрая', 
+                desc: 'Деньги приходят к тебе не через гонку и суету, а через мудрое отпускание старого. Твоя суперсила — завершать циклы красиво, с благодарностью. Именно в этот момент Вселенная открывает новый денежный поток.', 
+                potentialBase: 180000, 
+                brake: 'Ты слишком привязана к прошлому, к сожалениям и к людям, которые давно должны были уйти. Пока ты держишься за старый чемодан, у тебя не будет свободных рук, чтобы взять новые деньги. Отпускай — и деньги придут.' 
+            },
+            11: { 
+                title: '11 — Мастер интуиции', 
+                desc: 'Твой уникальный дар — видеть то, что скрыто от глаз других. Ты получаешь деньги через просветление и работу с тонкими энергиями. Твой внутренний компас указывает путь к самым прибыльным решениям.', 
+                potentialBase: 450000, 
+                brake: 'Ты сомневаешься в своей интуиции и постоянно ждёшь внешних знаков и подтверждений. Но все знаки уже находятся внутри тебя. Перестань искать подтверждения — доверяй себе и своему внутреннему голосу.' 
+            },
+            22: { 
+                title: '22 — Архитектор', 
+                desc: 'Ты обладаешь силой воплощать в реальность самые масштабные и смелые идеи. Твои проекты меняют жизни, и деньги приходят к тебе как инструмент для строительства будущего.', 
+                potentialBase: 700000, 
+                brake: 'Ты сама загоняешь себя в жёсткие рамки «реальности». Ты ограничиваешь свои мечты чужими правилами. Твои безграничные возможности ждут, когда ты наконец разрешишь себе выйти за пределы привычного.' 
+            },
+            33: { 
+                title: '33 — Мастер-Учитель', 
+                desc: 'Ты рождена нести свет и знания. Деньги приходят к тебе через обучение, наставничество и передачу своего уникального опыта. Твой дар — менять жизни через мудрость, которую ты транслируешь.', 
+                potentialBase: 600000, 
+                brake: 'Ты стесняешься брать деньги за свои знания и опыт, считая, что ты должна помогать просто так. Но истинный Учитель создаёт ценность именно тогда, когда берёт оплату за свой труд. Начни с 888 ₽ и посмотри, как мир ответит тебе изобилием.' 
+            }
+        };
+
+        const code = codes[lifePath] || codes[lifePath % 9 === 0 ? 9 : lifePath % 9];
+        if (!code) { document.getElementById('codeNumber').textContent = '—'; return; }
+
+        const potential = code.potentialBase;
+        const diff = potential - income;
+        let compareText = '';
+        if (diff > 0) compareText = `Твой потенциал — <strong>${potential.toLocaleString('ru-RU')} ₽</strong>. Сейчас ты получаешь ${income.toLocaleString('ru-RU')} ₽. Разрыв в ${(potential / income).toFixed(1)} раза. Это не провал, а твой точный маршрут. Я знаю, как пройти этот путь без выгорания.`;
+        else if (diff < 0) compareText = `Ты уже зарабатываешь <strong>${income.toLocaleString('ru-RU')} ₽</strong>, что выше твоего базового потенциала ${potential.toLocaleString('ru-RU')} ₽. Это значит, что ты готова к новым вызовам. Следующая ступень — не про деньги, а про твой статус и влияние.`;
+        else compareText = `Твой доход идеально совпадает с твоим потенциалом — <strong>${potential.toLocaleString('ru-RU')} ₽</strong>. Значит, ты на своём месте! Но чтобы твои цифры пошли дальше, нужно менять стратегию. Я подскажу как.`;
+
+        document.getElementById('codeNumber').textContent = code.title;
+        document.getElementById('codeDesc').textContent = code.desc;
+        document.getElementById('potentialCompare').innerHTML = compareText;
+        document.getElementById('brakeDesc').textContent = code.brake;
+
+        document.getElementById('result').style.display = 'block';
+        document.getElementById('ctaBlock').style.display = 'block';
+        document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+</body>
+</html>
